@@ -204,9 +204,47 @@
   ul.check input:checked + label { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--rule); }
   ul.check .by { color: var(--ink-soft); font-size: 0.92rem; display: block; }
 
-  footer { padding: 2.5rem 0 4rem; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 0.93rem; }
+  /* on the day: done/skip, the now bar, location, ask */
+  ol.tl .act { display: flex; gap: 0.35rem; margin-top: 0.45rem; }
+  .nb, ol.tl .act button { font: 600 0.8rem/1 var(--body); padding: 0.42rem 0.7rem; border-radius: 999px; border: 1px solid var(--rule); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block; }
+  ol.tl .act button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  ol.tl li.done, ol.tl li.skip { opacity: 0.55; }
+  ol.tl li.done .what > strong, ol.tl li.skip .what > strong { text-decoration: line-through; text-decoration-color: var(--copper); }
+  ol.tl li.done .n, ol.tl li.skip .n { filter: grayscale(1); }
+  ol.tl li.now { box-shadow: inset 3px 0 0 var(--copper); background: color-mix(in srgb, var(--paper-deep) 65%, white); }
+  .leaflet-marker-icon.off { opacity: 0.4; }
+  .locate { position: absolute; z-index: 1001; top: calc(10px + 2.2rem + 2.6rem); right: 10px; font: 600 0.85rem/1 var(--body); padding: 0.5rem 0.75rem; border-radius: 999px; border: 1px solid var(--rule); background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+  .locate.on { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+  .map-wrap.full .locate { top: calc(10px + env(safe-area-inset-top) + 2.6rem); right: calc(10px + env(safe-area-inset-right)); }
+  .nowbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--ink); color: var(--paper); padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; box-shadow: 0 -2px 10px rgba(0,0,0,0.25); font-size: 0.95rem; }
+  .nowbar[hidden] { display: none; }
+  .now-main { display: grid; grid-template-columns: auto auto minmax(0, 1fr); column-gap: 0.5rem; align-items: baseline; min-width: 0; flex: 1 1 16rem; }
+  .now-k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pistachio-light); font-weight: 700; }
+  .now-t { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .now-t:empty { display: none; }
+  .now-name { font-family: var(--display); font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .now-sub { grid-column: 1 / -1; font-size: 0.85rem; color: var(--rule); }
+  .now-sub:empty { display: none; }
+  .now-acts { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  @media (max-width: 600px) { .now-main { flex-basis: 100%; } }
+  .nowbar .nb { background: transparent; color: var(--paper); border-color: #5d6757; }
+  .nowbar .nb.ask, .ask-panel .nb.ask { background: var(--copper); border-color: var(--copper); color: #fff; }
+  .nowbar .nb[hidden] { display: none; }
+  .ask-panel { position: fixed; inset: 0; z-index: 70; background: rgba(28,36,25,0.55); display: flex; align-items: flex-end; justify-content: center; padding: 1rem; }
+  .ask-panel[hidden] { display: none; }
+  .ask-box { background: var(--paper); border-radius: 10px; padding: 1.1rem 1.2rem calc(1.1rem + env(safe-area-inset-bottom)); width: min(32rem, 100%); }
+  .ask-box h3 { margin-bottom: 0.4rem; }
+  .ask-box textarea { width: 100%; font: inherit; padding: 0.6rem; border: 1px solid var(--rule); border-radius: 6px; background: #fff; resize: vertical; }
+  .ask-acts { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
+  ul.details { list-style: none; padding: 0; margin: 1rem 0 0; max-width: var(--measure); }
+  ul.details li { padding: 0.65rem 0; border-bottom: 1px solid var(--rule); display: grid; gap: 0.15rem; }
+  ul.details .k { font-weight: 600; }
+  ul.details .v { color: var(--ink-soft); }
+  ul.details input { font: inherit; font-size: 0.95rem; padding: 0.35rem 0.5rem; border: 1px dashed var(--rule); border-radius: 6px; background: #fff; width: 100%; max-width: 22rem; margin-top: 0.35rem; display: block; color: var(--ink); }
+
+  footer { padding: 2.5rem 0 9rem; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 0.93rem; }
   @media print {
-    .map-wrap, nav.days, .expand { display: none !important; }
+    .map-wrap, nav.days, .expand, .nowbar, .ask-panel, .locate, ol.tl .act { display: none !important; }
     body { font-size: 11pt; background: white; }
     section { padding: 1rem 0; break-inside: avoid; }
     a { color: inherit; text-decoration: none; }
@@ -236,6 +274,7 @@
       <li><a href="#d2">Sun Jan 3</a></li>
       <li><a href="#d3">Mon Jan 4</a></li>
       <li><a href="#book">Stay</a></li>
+      <li><a href="#info">Details</a></li>
       <li><a href="#before">Before you go</a></li>
       <li><a href="#budget">Budget</a></li>
       <li><a href="#closed">Hours</a></li>
@@ -273,7 +312,7 @@
   </div>
 </section>
 
-<section class="day" id="d1">
+<section class="day" id="d1" data-date="2027-01-02">
   <div class="wrap">
     <div class="day-head">
       <h2>Saturday<span class="date">January 2</span></h2>
@@ -310,7 +349,7 @@
   </div>
 </section>
 
-<section class="day" id="d2">
+<section class="day" id="d2" data-date="2027-01-03">
   <div class="wrap">
     <div class="day-head">
       <h2>Sunday<span class="date">January 3</span></h2>
@@ -342,7 +381,7 @@
   </div>
 </section>
 
-<section class="day" id="d3">
+<section class="day" id="d3" data-date="2027-01-04">
   <div class="wrap">
     <div class="day-head">
       <h2>Monday<span class="date">January 4</span></h2>
@@ -394,6 +433,23 @@
     <div class="callout green">
       <p>Reservations to make now: Asmalı Cavit for Saturday night and Ali Ocakbaşı Karaköy for Sunday night. Both fill, both are the dinner of their day.</p>
     </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <h2>Your details</h2>
+    <p class="lede">The numbers you want when there's no signal. The dashed boxes save on this phone as you type.</p>
+    <ul class="details">
+      <li><span class="k">The Bank Hotel</span><span class="v"><a href="tel:+902122830055">+90 212 283 00 55</a> · Bankalar Caddesi 5, Karaköy · check-in Sat Jan 2, out Mon Jan 4</span><input data-save="hotel" placeholder="Chase Travel confirmation number"></li>
+      <li><span class="k">Asmalı Cavit, Saturday 19:45</span><span class="v"><a href="tel:+902122924950">+90 212 292 49 50</a> · Asmalımescit Caddesi 16/D, Beyoğlu</span><input data-save="cavit" placeholder="Reservation: name, time, confirmed how"></li>
+      <li><span class="k">Ali Ocakbaşı Karaköy, Sunday 19:30</span><span class="v"><a href="tel:+902122931011">+90 212 293 10 11</a> · Kardeşim Sokak 45, 4th floor, Karaköy · 12:00 to 23:00 daily</span><input data-save="ali" placeholder="Reservation: name, time, confirmed how"></li>
+      <li><span class="k">Flight in</span><span class="v">Orlando to Istanbul, lands Saturday January 2 at 06:30</span><input data-save="fin" placeholder="Airline, flight number, record locator"></li>
+      <li><span class="k">Flight out</span><span class="v">Istanbul to Karachi, Monday January 4 at 20:35 · leave the hotel 16:15 for the metro</span><input data-save="fout" placeholder="Airline, flight number, record locator"></li>
+      <li><span class="k">Pakistan e-visa</span><span class="v">Keep the approval PDF on the phone too</span><input data-save="visa" placeholder="Visa or application number"></li>
+      <li><span class="k">Card</span><span class="v">Sapphire Reserve. Tell Chase the travel dates in the app before you fly.</span><input data-save="card" placeholder="Back-of-card number for calls from abroad"></li>
+      <li><span class="k">Emergencies</span><span class="v"><a href="tel:112">112</a> for police, ambulance and fire · US Consulate Istanbul <a href="tel:+902123359000">+90 212 335 90 00</a>, İstinye</span></li>
+    </ul>
   </div>
 </section>
 
@@ -502,6 +558,30 @@
   </div>
 </footer>
 
+<div class="nowbar" id="nowbar" hidden>
+  <div class="now-main">
+    <span class="now-k" id="now-k">Next</span>
+    <span class="now-t" id="now-t"></span>
+    <span class="now-name" id="now-name"></span>
+    <span class="now-sub" id="now-sub"></span>
+  </div>
+  <div class="now-acts">
+    <button type="button" class="nb" id="now-catch" hidden>Catch up</button>
+    <a class="nb" id="now-dir" target="_blank" rel="noopener" hidden>Directions</a>
+    <button type="button" class="nb" id="now-done" hidden>Done</button>
+    <button type="button" class="nb" id="now-skip" hidden>Skip</button>
+    <button type="button" class="nb ask" id="now-ask">Ask Claude</button>
+  </div>
+</div>
+<div class="ask-panel" id="ask" hidden>
+  <div class="ask-box" role="dialog" aria-labelledby="ask-h">
+    <h3 id="ask-h">Ask Claude</h3>
+    <p class="fine">Opens Claude with the time, where you are in the plan and the hotel already filled in. Needs signal. The text is copied as well, so paste it if the box comes up empty.</p>
+    <textarea id="ask-q" rows="3" placeholder="It's pouring. What do I swap for the Bosphorus boat?"></textarea>
+    <div class="ask-acts"><button type="button" class="nb" id="ask-close">Close</button><a class="nb ask" id="ask-go" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude</a></div>
+  </div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function () {
@@ -528,10 +608,53 @@
     box.addEventListener('change', function () { try { localStorage.setItem(key, box.checked ? '1' : '0'); } catch (e) {} });
   });
 
+  // Istanbul time. Add ?now=2027-01-02T17:05 to the address to preview a moment of the trip.
+  function nowIst() {
+    var p = new URLSearchParams(location.search).get('now');
+    if (p && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(p)) return { date: p.slice(0, 10), hm: p.slice(11, 16), preview: true };
+    var o = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
+      .formatToParts(new Date()).forEach(function (x) { o[x.type] = x.value; });
+    return { date: o.year + '-' + o.month + '-' + o.day, hm: (o.hour === '24' ? '00' : o.hour) + ':' + o.minute, preview: false };
+  }
+
   // Mark today on the overview cards, if the trip is on.
-  var today = new Date(); var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  var iso = nowIst().date;
   document.querySelectorAll('.card[data-date]').forEach(function (c) {
     if (c.dataset.date === iso) c.querySelector('.dow').insertAdjacentHTML('beforeend', '<span class="today">Today</span>');
+  });
+
+  // Saved fields in the details section.
+  document.querySelectorAll('input[data-save]').forEach(function (f) {
+    var key = 'ist-f-' + f.dataset.save;
+    try { f.value = localStorage.getItem(key) || ''; } catch (e) {}
+    f.addEventListener('input', function () { try { localStorage.setItem(key, f.value); } catch (e) {} });
+  });
+
+  // Every stop gets an id, and Done / Skip buttons whose state is saved on this device.
+  var days = Array.prototype.slice.call(document.querySelectorAll('section.day'));
+  function stopsOf(sec) { return Array.prototype.slice.call(sec.querySelectorAll('ol.tl > li')); }
+  function nameOf(li) { var s = li.querySelector('.what > strong'); return s ? s.textContent.replace(/[.,:]\s*$/, '') : 'Stop'; }
+  function timeOf(li) { return li.querySelector('.t').textContent.trim(); }
+  function getSt(id) { try { return localStorage.getItem('ist-st-' + id) || ''; } catch (e) { return ''; } }
+  function setSt(id, v) { try { if (v) localStorage.setItem('ist-st-' + id, v); else localStorage.removeItem('ist-st-' + id); } catch (e) {} }
+  function applySt(li) {
+    var v = getSt(li.id);
+    li.classList.toggle('done', v === 'done'); li.classList.toggle('skip', v === 'skip');
+    li.querySelector('.act .ok').setAttribute('aria-pressed', String(v === 'done'));
+    li.querySelector('.act .sk').setAttribute('aria-pressed', String(v === 'skip'));
+    if (li._marker && li._marker.getElement()) li._marker.getElement().classList.toggle('off', !!v);
+  }
+  function toggleSt(li, v) { setSt(li.id, getSt(li.id) === v ? '' : v); applySt(li); tick(); }
+  days.forEach(function (sec) {
+    stopsOf(sec).forEach(function (li, i) {
+      li.id = li.id || sec.id + '-s' + (i + 1);
+      var act = document.createElement('span'); act.className = 'act';
+      act.innerHTML = '<button type="button" class="ok" aria-pressed="false">Done</button><button type="button" class="sk" aria-pressed="false">Skip</button>';
+      li.querySelector('.what').appendChild(act);
+      act.querySelector('.ok').addEventListener('click', function () { toggleSt(li, 'done'); });
+      act.querySelector('.sk').addEventListener('click', function () { toggleSt(li, 'skip'); });
+    });
   });
 
   // Highlight the section in view in the sticky nav.
@@ -548,19 +671,21 @@
   if (!window.L) {
     document.querySelectorAll('.map').forEach(function (el) { el.innerHTML = '<p style="padding:1rem">The map needs a connection the first time it loads.</p>'; });
     document.querySelectorAll('.expand').forEach(function (b) { b.hidden = true; });
-    return;
   }
 
-  function icon(type, label) {
+  var MAPS = [];
+  if (window.L) {
+  var icon = function (type, label) {
     var size = type === 'stay' ? 28 : 26;
     return L.divIcon({ className: '', html: '<span class="pin ' + type + '"><b>' + label + '</b></span>', iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2] });
-  }
+  };
 
   document.querySelectorAll('section.day').forEach(function (sec) {
     var wrap = sec.querySelector('.map-wrap');
     var el = sec.querySelector('.map');
     var expand = sec.querySelector('.expand');
     var map = L.map(el, { scrollWheelZoom: false, dragging: !coarse, zoomControl: true, attributionControl: true });
+    MAPS.push({ map: map, wrap: wrap });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19
     }).addTo(map);
@@ -589,10 +714,11 @@
       b.type = 'button'; b.className = 'n'; b.textContent = n;
       b.setAttribute('aria-label', 'Show stop ' + n + ', ' + name + ', on the map');
       li.prepend(b);
-      li.querySelector('.what').insertAdjacentHTML('beforeend', links(q, ll, 'span'));
+      li.querySelector('.act').insertAdjacentHTML('beforebegin', links(q, ll, 'span'));
 
       var m = L.marker(ll, { icon: icon(type, n), title: n + '. ' + name, zIndexOffset: n }).addTo(map);
       m.bindPopup('<span class="when">' + t + '</span><span class="name">' + n + '. ' + esc(name) + '</span>' + links(q, ll, 'span') + '<a class="plan" href="#' + li.id + '">Show in the plan</a>', { autoPanPadding: [40, 60] });
+      li._marker = m;
       m.on('click', function () { setActive(li); });
       m.on('popupopen', function () { var e = m.getElement(); if (e) e.classList.add('lift'); });
       m.on('popupclose', function () { var e = m.getElement(); if (e) e.classList.remove('lift'); });
@@ -663,6 +789,132 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFull(); });
   });
+  }
+
+  // Where am I: GPS runs only after you ask, in low-power mode, and stops when you leave the app or after five minutes.
+  var geo = { id: null, timer: null, ll: null, layers: [], from: null };
+  var locBtns = [];
+  function geoLabel(t) { locBtns.forEach(function (b) { b.textContent = t; }); }
+  function geoStop() {
+    if (geo.id !== null && navigator.geolocation) navigator.geolocation.clearWatch(geo.id);
+    geo.id = null; clearTimeout(geo.timer); geo.timer = null;
+    locBtns.forEach(function (b) { b.classList.remove('on'); });
+    geoLabel('Where am I');
+  }
+  function geoStart(fromMap) {
+    if (!navigator.geolocation) { geoLabel('No location here'); return; }
+    geo.from = fromMap; var first = true;
+    locBtns.forEach(function (b) { b.classList.add('on'); }); geoLabel('Locating…');
+    geo.id = navigator.geolocation.watchPosition(function (pos) {
+      geo.ll = [pos.coords.latitude, pos.coords.longitude];
+      geoLabel('Location on');
+      MAPS.forEach(function (M, i) {
+        if (!geo.layers[i]) {
+          geo.layers[i] = {
+            ring: L.circle(geo.ll, { radius: pos.coords.accuracy, color: '#1a73e8', weight: 1, fillOpacity: 0.08, interactive: false }).addTo(M.map),
+            dot: L.circleMarker(geo.ll, { radius: 7, color: '#fff', weight: 2, fillColor: '#1a73e8', fillOpacity: 1, interactive: false }).addTo(M.map)
+          };
+        } else { geo.layers[i].dot.setLatLng(geo.ll); geo.layers[i].ring.setLatLng(geo.ll).setRadius(pos.coords.accuracy); }
+      });
+      if (first && geo.from && !geo.from.getBounds().contains(geo.ll)) geo.from.flyTo(geo.ll, Math.max(geo.from.getZoom(), 15), { duration: 0.6 });
+      first = false;
+      tick();
+    }, function (err) {
+      geoStop(); geoLabel(err.code === 1 ? 'Location blocked in Settings' : 'No fix yet, try outside');
+    }, { enableHighAccuracy: false, maximumAge: 15000, timeout: 25000 });
+    geo.timer = setTimeout(geoStop, 5 * 60 * 1000);
+  }
+  MAPS.forEach(function (M) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'locate'; b.textContent = 'Where am I';
+    M.wrap.appendChild(b); locBtns.push(b);
+    b.addEventListener('click', function () { if (geo.id === null) geoStart(M.map); else geoStop(); });
+  });
+  function dist(a, b) {
+    var R = 6371000, r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLng = (b[1] - a[1]) * r;
+    var h = Math.pow(Math.sin(dLat / 2), 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.pow(Math.sin(dLng / 2), 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function fmtDist(m) { return m < 950 ? Math.round(m / 50) * 50 + ' m' : (m / 1000).toFixed(1) + ' km'; }
+
+  // The now bar: what you should be doing, what's next, directions, Done, Skip. Updates once a minute while the page is on screen.
+  var $ = function (id) { return document.getElementById(id); };
+  var bar = $('nowbar'), nowLi = null, scrolled = false, clock = null;
+  function mins(hm) { var a = hm.split(':'); return +a[0] * 60 + +a[1]; }
+  function dirLink(li) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent((li.dataset.q || nameOf(li)) + ', Istanbul') + '&travelmode=walking'; }
+  function todaySec(t) { var sec = null; days.forEach(function (d) { if (d.dataset.date === t.date) sec = d; }); return sec; }
+  function tick() {
+    var t = nowIst(), sec = todaySec(t);
+    var k = $('now-k'), tt = $('now-t'), nm = $('now-name'), sub = $('now-sub'), dir = $('now-dir'), done = $('now-done'), skip = $('now-skip'), catchb = $('now-catch');
+    bar.hidden = false;
+    if (nowLi) nowLi.classList.remove('now'); nowLi = null;
+    dir.hidden = done.hidden = skip.hidden = catchb.hidden = true; tt.textContent = '';
+    if (!sec) {
+      var left = Math.ceil((new Date('2027-01-02T00:00:00+03:00') - new Date()) / 86400000);
+      k.textContent = 'Trip';
+      nm.textContent = left > 0 ? 'Istanbul in ' + left + (left === 1 ? ' day' : ' days') : 'Trip over';
+      sub.textContent = left > 0 ? 'Turns into a live guide on January 2.' : '';
+      return;
+    }
+    var stops = stopsOf(sec), idx = 0;
+    stops.forEach(function (li, i) { if (getSt(li.id)) idx = i + 1; });
+    var cand = stops.slice(idx), li = cand[0], now = mins(t.hm);
+    if (!li) { k.textContent = 'Day'; nm.textContent = 'All done. Bed.'; sub.textContent = 'Undo a stop in the plan if that was a mis-tap.'; return; }
+    var m = mins(timeOf(li)), isNow = m <= now;
+    var past = cand.filter(function (x) { return mins(timeOf(x)) <= now; });
+    k.textContent = isNow ? 'Now' : 'Next'; tt.textContent = timeOf(li); nm.textContent = nameOf(li);
+    var bits = [];
+    if (!isNow) bits.push('in ' + (m - now) + ' min');
+    if (geo.ll && li.dataset.ll) bits.push(fmtDist(dist(geo.ll, li.dataset.ll.split(',').map(Number))) + ' away');
+    if (cand[1]) bits.push('then ' + timeOf(cand[1]) + ' ' + nameOf(cand[1]));
+    if (past.length > 1) bits.push(past.length + ' stops behind the clock');
+    sub.textContent = bits.join(' · ');
+    catchb.hidden = past.length < 2;
+    dir.hidden = !li.dataset.ll; dir.href = dirLink(li);
+    done.hidden = skip.hidden = false;
+    li.classList.add('now'); nowLi = li;
+    if (!scrolled) { scrolled = true; if (!location.hash) setTimeout(function () { li.scrollIntoView({ block: 'center' }); }, 300); }
+  }
+  $('now-done').addEventListener('click', function () { if (nowLi) toggleSt(nowLi, 'done'); });
+  $('now-skip').addEventListener('click', function () { if (nowLi) toggleSt(nowLi, 'skip'); });
+  $('now-catch').addEventListener('click', function () {
+    var t = nowIst(), sec = todaySec(t); if (!sec) return;
+    var now = mins(t.hm), past = stopsOf(sec).filter(function (li) { return !getSt(li.id) && mins(timeOf(li)) <= now; });
+    past.slice(0, -1).forEach(function (li) { setSt(li.id, 'done'); applySt(li); });
+    tick();
+  });
+  function startClock() { stopClock(); clock = setInterval(tick, 60000); }
+  function stopClock() { if (clock) clearInterval(clock); clock = null; }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { stopClock(); geoStop(); } else { tick(); startClock(); } });
+  days.forEach(function (sec) { stopsOf(sec).forEach(applySt); });
+  tick(); startClock();
+
+  // Ask Claude: builds a prompt with the moment, the plan state and the hotel, then opens Claude with it prefilled.
+  var ask = $('ask'), askQ = $('ask-q'), askGo = $('ask-go');
+  function askPrompt(q) {
+    var t = nowIst(), sec = todaySec(t);
+    var when = new Date(t.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    var lines = ['I am on a solo, food-first stopover in Istanbul, January 2 to 4, 2027. It is ' + when + ', ' + t.hm + ' local time. I am staying at The Bank Hotel, Bankalar Caddesi, Karaköy. I fly to Karachi Monday January 4 at 20:35 from IST.'];
+    if (geo.ll) lines.push('My GPS position is ' + geo.ll[0].toFixed(4) + ', ' + geo.ll[1].toFixed(4) + '.');
+    if (sec) {
+      lines.push('', 'Today\'s plan (x = done, - = skipped):');
+      stopsOf(sec).forEach(function (li) { var s = getSt(li.id); lines.push((s === 'done' ? 'x ' : s === 'skip' ? '- ' : '  ') + timeOf(li) + ' ' + nameOf(li)); });
+    }
+    lines.push('', 'The full plan with maps is at https://joshdeco.github.io/triptoturkey/', '', 'Question: ' + (q.trim() || 'What should I do next?'), '', 'Answer briefly and practically, with walking times from where I am, and keep to places that are open right now.');
+    return lines.join('\n');
+  }
+  function syncAsk() { askGo.href = 'https://claude.ai/new?q=' + encodeURIComponent(askPrompt(askQ.value)); }
+  function openAsk() { ask.hidden = false; syncAsk(); askQ.focus(); }
+  function closeAsk() { ask.hidden = true; }
+  $('now-ask').addEventListener('click', openAsk);
+  $('ask-close').addEventListener('click', closeAsk);
+  ask.addEventListener('click', function (e) { if (e.target === ask) closeAsk(); });
+  askQ.addEventListener('input', syncAsk);
+  askGo.addEventListener('click', function () {
+    syncAsk();
+    if (navigator.clipboard) navigator.clipboard.writeText(askPrompt(askQ.value)).catch(function () {});
+    setTimeout(closeAsk, 400);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAsk(); });
 })();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
