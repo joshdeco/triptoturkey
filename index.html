@@ -240,6 +240,7 @@
   ul.details li { padding: 0.65rem 0; border-bottom: 1px solid var(--rule); display: grid; gap: 0.15rem; }
   ul.details .k { font-weight: 600; }
   ul.details .v { color: var(--ink-soft); }
+  code { font-size: 0.9em; background: var(--paper-deep); padding: 0.1em 0.35em; border-radius: 4px; }
   ul.details input { font: inherit; font-size: 0.95rem; padding: 0.35rem 0.5rem; border: 1px dashed var(--rule); border-radius: 6px; background: #fff; width: 100%; max-width: 22rem; margin-top: 0.35rem; display: block; color: var(--ink); }
 
   footer { padding: 2.5rem 0 9rem; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 0.93rem; }
@@ -270,6 +271,7 @@
 <nav class="days" aria-label="Sections">
   <div class="wrap">
     <ul>
+      <li><a href="#how">How to</a></li>
       <li><a href="#d1">Sat Jan 2</a></li>
       <li><a href="#d2">Sun Jan 3</a></li>
       <li><a href="#d3">Mon Jan 4</a></li>
@@ -309,6 +311,49 @@
       </a>
     </div>
     <p class="fine">All times are Istanbul local, 8 hours ahead of Orlando. Sunrise 08:28, sunset 17:47. Prices are US dollars at about 50 lira to the dollar, plus or minus a quarter. In each day below, numbered stops are on the map beside it. Tap a number to see it, tap a pin to jump back.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How to use this</h2>
+    <p class="lede">It's a web page that behaves like an app. Everything you tick or type stays on this phone, nothing goes to a server, and it works with no signal once it has loaded once.</p>
+    <div class="grid two">
+      <div>
+        <h3>Set up, once</h3>
+        <ul class="details">
+          <li><span class="k">Put it on the home screen</span><span class="v">In Safari: Share, then "Add to Home Screen". It opens full screen with no browser bar. On Android, Chrome's menu has "Install app".</span></li>
+          <li><span class="k">Open it once on Wi-Fi</span><span class="v">That caches the page, fonts and the map tiles you look at. Zoom around each day's map at home and those tiles work offline too.</span></li>
+          <li><span class="k">Fill in the details</span><span class="v">The dashed boxes under Details take confirmation numbers and flight numbers. They save as you type.</span></li>
+          <li><span class="k">Tick the checklist</span><span class="v">Under Before you go. Ticks persist.</span></li>
+          <li><span class="k">Preview trip mode</span><span class="v">Add <code>?now=2027-01-02T17:05</code> to the address and the page acts as if it's that moment. Remove it to go back to today.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>On the day</h3>
+        <ul class="details">
+          <li><span class="k">The bar at the bottom</span><span class="v">From January 2 it shows where you should be, what's next and in how many minutes. Now means the stop's time has passed, Next means it hasn't.</span></li>
+          <li><span class="k">Done and Skip</span><span class="v">On the bar for the current stop, or on any stop in the plan. The bar moves on, the stop and its pin fade. Tap the same button again to undo.</span></li>
+          <li><span class="k">Catch up</span><span class="v">Appears when several stops are behind the clock. One tap marks them done and moves the bar to the latest one.</span></li>
+          <li><span class="k">Directions</span><span class="v">Opens Google Maps walking directions to the current stop from wherever you are. Every stop also has Google Maps and Apple Maps links for the exact door.</span></li>
+          <li><span class="k">Where am I</span><span class="v">On each map. Shows a blue dot and, on the bar, the distance to the next stop. Location runs only while it's on, and turns off when you leave the app or after five minutes.</span></li>
+          <li><span class="k">Numbers and pins</span><span class="v">Tap a number in the plan to see it on the map. Tap a pin for the time, the maps links and a jump back to the plan. Full screen lets you drag and zoom.</span></li>
+          <li><span class="k">Ask Claude</span><span class="v">Type the question, tap Open in Claude, and the chat opens with the time, your position, today's plan and what's done already written in. Needs signal. The text is also copied, so paste it if the box is empty.</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:1.5rem">What if</h3>
+    <ul class="details">
+      <li><span class="k">I'm running late</span><span class="v">Do nothing. The bar keeps the current stop until you tap Done, and the "then" line shows what's coming. If you've drifted more than one stop, tap Catch up.</span></li>
+      <li><span class="k">I want to drop a stop</span><span class="v">Skip it. The bar jumps to the next one. Hours for everything are under Hours, so check it isn't the only day a place is open.</span></li>
+      <li><span class="k">It's raining or I'm done for the day</span><span class="v">Ask Claude with the situation, or just skip to the next eat stop. The day's plan is a line, not a contract. The two dinners and the Monday airport time are the only fixed points.</span></li>
+      <li><span class="k">No signal</span><span class="v">The page, the plan, the phone numbers and any map tiles you've looked at all work. Directions, Ask Claude and new map areas need data. The eSIM covers this.</span></li>
+      <li><span class="k">I mis-tapped</span><span class="v">Tap the same Done or Skip again to undo it. Or use the reset below to clear every tick and start the day clean.</span></li>
+      <li><span class="k">The page looks old</span><span class="v">Pull down to refresh. It checks for a new version every time it opens with signal, so edits made from the laptop show up within a minute.</span></li>
+      <li><span class="k">Phone died or I'm on a different one</span><span class="v">Ticks and details live on the device, so a new phone starts blank. The plan itself is the same. The numbers in Details are also in your Chase and airline emails.</span></li>
+      <li><span class="k">I want it on paper</span><span class="v">Print from the share menu. Maps, buttons and the bar drop out and the plan prints as a clean list.</span></li>
+    </ul>
+    <p class="fine" style="margin-top:1rem"><button type="button" class="nb" id="reset-ticks">Reset all Done and Skip ticks</button> <span id="reset-note"></span></p>
   </div>
 </section>
 
@@ -887,6 +932,10 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stopClock(); geoStop(); } else { tick(); startClock(); } });
   days.forEach(function (sec) { stopsOf(sec).forEach(applySt); });
   tick(); startClock();
+  $('reset-ticks').addEventListener('click', function () {
+    days.forEach(function (sec) { stopsOf(sec).forEach(function (li) { setSt(li.id, ''); applySt(li); }); });
+    tick(); $('reset-note').textContent = 'Cleared.'; setTimeout(function () { $('reset-note').textContent = ''; }, 2500);
+  });
 
   // Ask Claude: builds a prompt with the moment, the plan state and the hotel, then opens Claude with it prefilled.
   var ask = $('ask'), askQ = $('ask-q'), askGo = $('ask-go');
